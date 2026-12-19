@@ -1,0 +1,37 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="YbzwT3CpHrbcYqbinZ6r">
+    <mxGraphModel dx="2188" dy="2128" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cInzaQLXZ8kdhuRpAXTT-3" parent="1" style="shape=internalStorage;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#B9A6F0;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F3EEFF;fontStyle=1" value="&lt;div&gt;ORDER_ITEMS&lt;/div&gt;&lt;div&gt;Order_Item_ID (PK)&lt;/div&gt;&lt;div&gt;Order_ID (FK)&lt;/div&gt;&lt;div&gt;Product_ID (FK)&lt;/div&gt;&lt;div&gt;Quantity&lt;/div&gt;" vertex="1">
+          <mxGeometry height="260" width="230" y="-1020" as="geometry" />
+        </mxCell>
+        <mxCell id="cInzaQLXZ8kdhuRpAXTT-19" edge="1" parent="1" source="cInzaQLXZ8kdhuRpAXTT-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="cInzaQLXZ8kdhuRpAXTT-5" value="1 : Many">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cInzaQLXZ8kdhuRpAXTT-4" parent="1" style="shape=internalStorage;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#B9A6F0;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F3EEFF;fontStyle=1" value="&lt;div&gt;CUSTOMERS&lt;/div&gt;&lt;div&gt;Customer_ID (PK)&lt;/div&gt;&lt;div&gt;Name&lt;/div&gt;&lt;div&gt;Phone&lt;/div&gt;" vertex="1">
+          <mxGeometry height="260" width="230" x="-810" y="-1020" as="geometry" />
+        </mxCell>
+        <mxCell id="cInzaQLXZ8kdhuRpAXTT-18" edge="1" parent="1" source="cInzaQLXZ8kdhuRpAXTT-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="cInzaQLXZ8kdhuRpAXTT-3" value="1 : Many">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cInzaQLXZ8kdhuRpAXTT-5" parent="1" style="shape=internalStorage;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#B9A6F0;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F3EEFF;fontStyle=1" value="&lt;div&gt;ORDERS&lt;/div&gt;&lt;div&gt;Order_ID (PK)&lt;/div&gt;&lt;div&gt;Customer_ID (FK)&lt;/div&gt;&lt;div&gt;Date&lt;/div&gt;" vertex="1">
+          <mxGeometry height="260" width="230" x="-560" y="-1020" as="geometry" />
+        </mxCell>
+        <mxCell id="cInzaQLXZ8kdhuRpAXTT-17" edge="1" parent="1" source="cInzaQLXZ8kdhuRpAXTT-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="cInzaQLXZ8kdhuRpAXTT-3" value="1 : Many">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cInzaQLXZ8kdhuRpAXTT-6" parent="1" style="shape=internalStorage;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#B9A6F0;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F3EEFF;fontStyle=1" value="PRODUCTS&#xa;Product_ID (PK)&#xa;Name&#xa;Price&#xa;Category_ID (FK)" vertex="1">
+          <mxGeometry height="260" width="230" x="-300" y="-1020" as="geometry" />
+        </mxCell>
+        <mxCell id="cInzaQLXZ8kdhuRpAXTT-14" edge="1" parent="1" source="cInzaQLXZ8kdhuRpAXTT-9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="cInzaQLXZ8kdhuRpAXTT-6" value="1 : Many">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cInzaQLXZ8kdhuRpAXTT-9" parent="1" style="shape=internalStorage;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#B9A6F0;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F3EEFF;fontStyle=1" value="CATEGORIES&#xa;Category_ID (PK)&#xa;Category_Name" vertex="1">
+          <mxGeometry height="260" width="230" x="260" y="-1010" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
