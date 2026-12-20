@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closing Store</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>CLOSING STORE</h1>
+        <p>Your Style, Your Choice</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/add-product">Add Product</a>
+        <a href="/search-product">Search Product</a>
+        <a href="/categories">Categories</a>
+        <a href="/customers">Customers</a>
+        <a href="/orders">Orders</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+    <div class="container">
+        <h2>Our Products</h2>
+
+        <div class="products">
+
+        {% for p in products %}
+        <div class="product-card">
+
+            {% set product_name = p[1]|lower %}
+            {% set category = (p[4] or '')|lower %}
+
+            {% if 'baby bodysuit' in product_name %}
+                {% set image = 'baby-bodysuit.jpg' %}
+
+            {% elif 'baby romper' in product_name %}
+                {% set image = 'baby-romper.jpg' %}
+
+            {% elif 'baby pajamas' in product_name or 'pajamas' in product_name %}
+                {% set image = 'baby-pajamas.jpg' %}
+
+            {% elif 'baby blanket' in product_name %}
+                {% set image = 'baby-blanket.jpg' %}
+
+            {% elif 'baby sweater' in product_name %}
+                {% set image = 'baby-sweater.jpg' %}
+
+            {% elif 'girls dress' in product_name %}
+                {% set image = 'girls-dress.jpg' %}
+
+            {% elif 'boys shirt' in product_name %}
+                {% set image = 'boys-shirt.jpg' %}
+
+            {% elif 'kids jacket' in product_name %}
+                {% set image = 'kids-jacket.jpg' %}
+
+            {% elif 'kids leggings' in product_name %}
+                {% set image = 'kids-leggings.jpg' %}
+
+            {% elif 'kids skirt' in product_name %}
+                {% set image = 'kids-skirt.jpg' %}
+
+            {% elif 'overalls' in product_name %}
+                {% set image = 'overalls.jpg' %}
+
+            {% elif 'kids' in product_name or 'baby' in category or 'kids' in category %}
+                {% if 'hoodie' in product_name %}
+                    {% set image = 'kids-hoodie.jpg' %}
+                {% elif 'shorts' in product_name %}
+                    {% set image = 'kids-shorts.jpg' %}
+                {% elif 'jeans' in product_name %}
+                    {% set image = 'denim-jeans.jpg' %}
+                {% else %}
+                    {% set image = 'kids-tshirt.jpg' %}
+                {% endif %}
+
+            {% elif 'formal suit' in product_name %}
+                {% set image = 'formal-suit.jpg' %}
+
+            {% elif 'leather jacket' in product_name %}
+                {% set image = 'leather-jacket.jpg' %}
+
+            {% elif 'denim jacket' in product_name %}
+                {% set image = 'denim-jacket.jpg' %}
+
+            {% elif 'mens' in product_name or 'men' in category %}
+                {% if 'polo' in product_name %}
+                    {% set image = 'polo-shirt.jpg' %}
+                {% elif 'formal shirt' in product_name %}
+                    {% set image = 'formal-shirt.jpg' %}
+                {% elif 'hoodie' in product_name %}
+                    {% set image = 'mens-hoodie.jpg' %}
+                {% elif 'sweatshirt' in product_name %}
+                    {% set image = 'mens-sweatshirt.jpg' %}
+                {% elif 'jeans' in product_name %}
+                    {% set image = 'mens-jeans.jpg' %}
+                {% elif 'chino' in product_name %}
+                    {% set image = 'chino-pants.jpg' %}
+                {% elif 'jogger' in product_name %}
+                    {% set image = 'jogger-pants.jpg' %}
+                {% elif 'shorts' in product_name %}
+                    {% set image = 'mens-shorts.jpg' %}
+                {% else %}
+                    {% set image = 'mens-tshirt.jpg' %}
+                {% endif %}
+
+            {% elif 'floral dress' in product_name %}
+                {% set image = 'floral-dress.jpg' %}
+
+            {% elif 'dress' in product_name %}
+                {% set image = 'floral-dress.jpg' %}
+
+            {% elif 'mini skirt' in product_name %}
+                {% set image = 'mini-skirt.jpg' %}
+
+            {% elif 'skirt' in product_name %}
+                {% set image = 'skirt.jpg' %}
+
+            {% elif 'basic t-shirt' in product_name %}
+                {% set image = 'basic-tshirt.jpg' %}
+
+            {% elif 't-shirt' in product_name or 'tshirt' in product_name %}
+                {% set image = 'tshirt.jpg' %}
+
+            {% elif 'blouse' in product_name %}
+                {% set image = 'blouse.jpg' %}
+
+            {% elif 'croptop' in product_name or 'crop top' in product_name %}
+                {% set image = 'croptop.jpg' %}
+
+            {% elif 'tanktop' in product_name or 'tank top' in product_name %}
+                {% set image = 'tanktop.jpg' %}
+
+            {% elif 'jeans' in product_name %}
+                {% set image = 'jeans.jpg' %}
+
+            {% elif 'hoodie' in product_name %}
+                {% set image = 'hoodie.jpg' %}
+
+            {% elif 'sweatshirt' in product_name %}
+                {% set image = 'sweatshirt.jpg' %}
+
+            {% elif 'wideleg' in product_name or 'wide leg' in product_name %}
+                {% set image = 'wideleg.jpg' %}
+
+            {% elif 'leggings' in product_name %}
+                {% set image = 'leggings.jpg' %}
+
+            {% elif 'joggers' in product_name %}
+                {% set image = 'joggers.jpg' %}
+
+            {% elif 'shorts' in product_name %}
+                {% set image = 'shorts.jpg' %}
+
+            {% else %}
+                {% set image = 'tshirt.jpg' %}
+            {% endif %}
+
+            <img src="{{ url_for('static', filename='images/' + image) }}"
+                 alt="{{ p[1] }}"
+                 class="product-image">
+
+            <h3>{{ p[1] }}</h3>
+
+            <p class="price">Price: {{ p[2] }} EGP</p>
+            <p>Quantity: {{ p[3] }}</p>
+            <p>Category: {{ p[4] or 'Uncategorized' }}</p>
+
+            <div class="buttons">
+                <a class="edit" href="/edit-product/{{ p[0] }}">Edit</a>
+
+                <form action="/delete-product/{{ p[0] }}" method="POST"
+                      style="display:inline;"
+                      onsubmit="return confirm('Are you sure?');">
+
+                    <button class="delete" type="submit">Delete</button>
+
+                </form>
+            </div>
+
+        </div>
+        {% endfor %}
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Closing Store - All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
