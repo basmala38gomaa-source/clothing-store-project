@@ -3,196 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Closing Store</title>
+    <title>Closing Store | Fashion Boutique</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-    <header>
-        <h1>CLOSING STORE</h1>
-        <p>Your Style, Your Choice</p>
-    </header>
+<header class="site-header">
+    <div class="logo">CLOSING <span>STORE</span></div>
 
     <nav>
         <a href="/">Home</a>
-        <a href="/add-product">Add Product</a>
-        <a href="/search-product">Search Product</a>
-        <a href="/categories">Categories</a>
-        <a href="/customers">Customers</a>
-        <a href="/orders">Orders</a>
-        <a href="/dashboard">Dashboard</a>
+        <a href="/section/women">Women</a>
+        <a href="/section/men">Men</a>
+        <a href="/section/kids">Kids</a>
+        <a href="/cart">🛍️ Cart ({{ cart_count }})</a>
+        <a href="/favorites">♡ Favorites ({{ favorites_count }})</a>
     </nav>
+</header>
 
-    <div class="container">
-        <h2>Our Products</h2>
+<section class="hero">
+    <div class="hero-content">
+        <p class="small-title">WELCOME TO OUR FASHION WORLD</p>
 
-        <div class="products">
+        <h1>Style That Makes You <span>Shine</span></h1>
 
-        {% for p in products %}
-        <div class="product-card">
+        <p>Discover your favorite looks and find your perfect style.</p>
 
-            {% set product_name = p[1]|lower %}
-            {% set category = (p[4] or '')|lower %}
+        <a href="#products" class="shop-button">SHOP NOW</a>
+    </div>
+</section>
 
-            {% if 'baby bodysuit' in product_name %}
-                {% set image = 'baby-bodysuit.jpg' %}
+<section class="categories">
+    <h2>Explore Our Collections</h2>
 
-            {% elif 'baby romper' in product_name %}
-                {% set image = 'baby-romper.jpg' %}
+    <p>Find your style in every collection</p>
 
-            {% elif 'baby pajamas' in product_name or 'pajamas' in product_name %}
-                {% set image = 'baby-pajamas.jpg' %}
+    <div class="category-links">
+        <a href="/section/women">Women's Collection</a>
+        <a href="/section/men">Men's Collection</a>
+        <a href="/section/kids">Kids' Collection</a>
+    </div>
+</section>
 
-            {% elif 'baby blanket' in product_name %}
-                {% set image = 'baby-blanket.jpg' %}
+<main id="products" class="products-section">
 
-            {% elif 'baby sweater' in product_name %}
-                {% set image = 'baby-sweater.jpg' %}
-
-            {% elif 'girls dress' in product_name %}
-                {% set image = 'girls-dress.jpg' %}
-
-            {% elif 'boys shirt' in product_name %}
-                {% set image = 'boys-shirt.jpg' %}
-
-            {% elif 'kids jacket' in product_name %}
-                {% set image = 'kids-jacket.jpg' %}
-
-            {% elif 'kids leggings' in product_name %}
-                {% set image = 'kids-leggings.jpg' %}
-
-            {% elif 'kids skirt' in product_name %}
-                {% set image = 'kids-skirt.jpg' %}
-
-            {% elif 'overalls' in product_name %}
-                {% set image = 'overalls.jpg' %}
-
-            {% elif 'kids' in product_name or 'baby' in category or 'kids' in category %}
-                {% if 'hoodie' in product_name %}
-                    {% set image = 'kids-hoodie.jpg' %}
-                {% elif 'shorts' in product_name %}
-                    {% set image = 'kids-shorts.jpg' %}
-                {% elif 'jeans' in product_name %}
-                    {% set image = 'denim-jeans.jpg' %}
-                {% else %}
-                    {% set image = 'kids-tshirt.jpg' %}
-                {% endif %}
-
-            {% elif 'formal suit' in product_name %}
-                {% set image = 'formal-suit.jpg' %}
-
-            {% elif 'leather jacket' in product_name %}
-                {% set image = 'leather-jacket.jpg' %}
-
-            {% elif 'denim jacket' in product_name %}
-                {% set image = 'denim-jacket.jpg' %}
-
-            {% elif 'mens' in product_name or 'men' in category %}
-                {% if 'polo' in product_name %}
-                    {% set image = 'polo-shirt.jpg' %}
-                {% elif 'formal shirt' in product_name %}
-                    {% set image = 'formal-shirt.jpg' %}
-                {% elif 'hoodie' in product_name %}
-                    {% set image = 'mens-hoodie.jpg' %}
-                {% elif 'sweatshirt' in product_name %}
-                    {% set image = 'mens-sweatshirt.jpg' %}
-                {% elif 'jeans' in product_name %}
-                    {% set image = 'mens-jeans.jpg' %}
-                {% elif 'chino' in product_name %}
-                    {% set image = 'chino-pants.jpg' %}
-                {% elif 'jogger' in product_name %}
-                    {% set image = 'jogger-pants.jpg' %}
-                {% elif 'shorts' in product_name %}
-                    {% set image = 'mens-shorts.jpg' %}
-                {% else %}
-                    {% set image = 'mens-tshirt.jpg' %}
-                {% endif %}
-
-            {% elif 'floral dress' in product_name %}
-                {% set image = 'floral-dress.jpg' %}
-
-            {% elif 'dress' in product_name %}
-                {% set image = 'floral-dress.jpg' %}
-
-            {% elif 'mini skirt' in product_name %}
-                {% set image = 'mini-skirt.jpg' %}
-
-            {% elif 'skirt' in product_name %}
-                {% set image = 'skirt.jpg' %}
-
-            {% elif 'basic t-shirt' in product_name %}
-                {% set image = 'basic-tshirt.jpg' %}
-
-            {% elif 't-shirt' in product_name or 'tshirt' in product_name %}
-                {% set image = 'tshirt.jpg' %}
-
-            {% elif 'blouse' in product_name %}
-                {% set image = 'blouse.jpg' %}
-
-            {% elif 'croptop' in product_name or 'crop top' in product_name %}
-                {% set image = 'croptop.jpg' %}
-
-            {% elif 'tanktop' in product_name or 'tank top' in product_name %}
-                {% set image = 'tanktop.jpg' %}
-
-            {% elif 'jeans' in product_name %}
-                {% set image = 'jeans.jpg' %}
-
-            {% elif 'hoodie' in product_name %}
-                {% set image = 'hoodie.jpg' %}
-
-            {% elif 'sweatshirt' in product_name %}
-                {% set image = 'sweatshirt.jpg' %}
-
-            {% elif 'wideleg' in product_name or 'wide leg' in product_name %}
-                {% set image = 'wideleg.jpg' %}
-
-            {% elif 'leggings' in product_name %}
-                {% set image = 'leggings.jpg' %}
-
-            {% elif 'joggers' in product_name %}
-                {% set image = 'joggers.jpg' %}
-
-            {% elif 'shorts' in product_name %}
-                {% set image = 'shorts.jpg' %}
-
-            {% else %}
-                {% set image = 'tshirt.jpg' %}
-            {% endif %}
-
-            <img src="{{ url_for('static', filename='images/' + image) }}"
-                 alt="{{ p[1] }}"
-                 class="product-image">
-
-            <h3>{{ p[1] }}</h3>
-
-            <p class="price">Price: {{ p[2] }} EGP</p>
-            <p>Quantity: {{ p[3] }}</p>
-            <p>Category: {{ p[4] or 'Uncategorized' }}</p>
-
-            <div class="buttons">
-                <a class="edit" href="/edit-product/{{ p[0] }}">Edit</a>
-
-                <form action="/delete-product/{{ p[0] }}" method="POST"
-                      style="display:inline;"
-                      onsubmit="return confirm('Are you sure?');">
-
-                    <button class="delete" type="submit">Delete</button>
-
-                </form>
-            </div>
-
-        </div>
-        {% endfor %}
-
-        </div>
+    <div class="section-heading">
+        <p>OUR COLLECTION</p>
+        <h2>Discover Our Products</h2>
     </div>
 
-    <footer>
-        <p>© 2026 Closing Store - All Rights Reserved</p>
-    </footer>
+    <div class="product-grid">
+
+        {% for p in products %}
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+                {% if image_map.get(p[0]) %}
+
+                    <img
+                        src="{{ url_for('static', filename='images/' + image_map[p[0]]) }}"
+                        alt="{{ p[1] }}"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+
+                    <div class="no-image" style="display:none;">
+                        <span>♡</span>
+                        <p>Coming in Style</p>
+                    </div>
+
+                {% else %}
+
+                    <div class="no-image">
+                        <span>♡</span>
+                        <p>Coming in Style</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    {{ p[4] or 'Collection' }}
+                </span>
+
+                <h3>{{ p[1] }}</h3>
+
+                <p class="product-price">
+                    {{ "%.2f"|format(p[2]) }} EGP
+                </p>
+
+                {% if p[3] > 0 %}
+                    <p class="stock available">In Stock</p>
+                {% else %}
+                    <p class="stock unavailable">Out of Stock</p>
+                {% endif %}
+
+                <div class="product-actions">
+
+                    <form action="{{ url_for('add_to_cart', product_id=p[0]) }}" method="POST">
+
+                        <button
+                            type="submit"
+                            class="cart-button"
+                            {% if p[3] <= 0 %}disabled{% endif %}
+                        >
+                            Add to Cart
+                        </button>
+
+                    </form>
+
+                    <form action="{{ url_for('add_to_favorites', product_id=p[0]) }}" method="POST">
+
+                        <button type="submit" class="favorite-button">
+                            ♡ Add to Favorites
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+<footer>
+    <h2>CLOSING STORE</h2>
+
+    <p>Fashion is a way to express yourself.</p>
+
+    <p>© 2026 Closing Store. All Rights Reserved.</p>
+</footer>
 
 </body>
 </html>
